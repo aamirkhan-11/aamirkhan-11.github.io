@@ -1,462 +1,296 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aamir Khan — Wind Energy Site Lead & SCADA Analytics</title>
 <meta name="description" content="Aamir Khan — Wind Energy Site Lead at Liberty Wind Farm, Jhimpir Wind Corridor. SCADA analytics, performance engineering, wind turbine O&M.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: {
+            950: '#0A0E13',
+            900: '#0D1218',
+            800: '#121821',
+            700: '#1A222C',
+          },
+          mist: {
+            100: '#EDF0F2',
+            300: '#9AA6AE',
+            500: '#5C6870',
+          },
+          emerald: {
+            DEFAULT: '#2FAE85',
+            soft: 'rgba(47,174,133,0.12)',
+          },
+          bronze: {
+            DEFAULT: '#C99B5B',
+            soft: 'rgba(201,155,91,0.12)',
+          },
+        },
+        fontFamily: {
+          display: ['"Plus Jakarta Sans"', 'sans-serif'],
+          body: ['Inter', 'sans-serif'],
+          mono: ['"IBM Plex Mono"', 'monospace'],
+        },
+      },
+    },
+  };
+</script>
 
 <style>
-  :root{
-    --bg:#101A22;
-    --bg-panel:#172530;
-    --bg-panel-2:#1E2F3B;
-    --text:#E7EEF1;
-    --text-muted:#8FA3AD;
-    --text-dim:#5C707B;
-    --teal:#49C9BD;
-    --amber:#E4A94A;
-    --line:rgba(231,238,241,0.09);
-    --line-strong:rgba(231,238,241,0.16);
-    --radius:2px;
+  body{ background:#0A0E13; }
+  .glass{
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
   }
-
-  *{margin:0;padding:0;box-sizing:border-box;}
-
-  html{scroll-behavior:smooth;}
-
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:'IBM Plex Sans', sans-serif;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
+  .reveal{ opacity:0; transform:translateY(20px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+  @media (prefers-reduced-motion: reduce){ .reveal{ opacity:1; transform:none; transition:none; } }
+  ::selection{ background:#2FAE85; color:#0A0E13; }
+  .grain{
+    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 0);
+    background-size: 22px 22px;
   }
-
-  a{color:inherit;}
-
-  ::selection{background:var(--teal);color:var(--bg);}
-
-  :focus-visible{
-    outline:2px solid var(--teal);
-    outline-offset:3px;
-  }
-
-  .wrap{
-    max-width:920px;
-    margin:0 auto;
-    padding:0 32px;
-  }
-
-  /* ---------- HERO ---------- */
-
-  .hero{
-    position:relative;
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    padding:120px 32px 80px;
-    overflow:hidden;
-  }
-
-  .wind-bg{
-    position:absolute;
-    inset:0;
-    z-index:0;
-    opacity:0.5;
-    pointer-events:none;
-  }
-
-  .wind-bg svg{width:100%;height:100%;}
-
-  .wind-line{
-    fill:none;
-    stroke-width:1;
-    stroke-linecap:round;
-  }
-
-  .wind-line.teal{stroke:var(--teal);opacity:0.35;}
-  .wind-line.amber{stroke:var(--amber);opacity:0.22;}
-
-  @keyframes drift{
-    from{stroke-dashoffset:0;}
-    to{stroke-dashoffset:-1400;}
-  }
-
-  .wind-line{
-    stroke-dasharray:6 14;
-    animation:drift 34s linear infinite;
-  }
-  .wind-line:nth-child(2){animation-duration:41s;animation-direction:reverse;}
-  .wind-line:nth-child(3){animation-duration:28s;}
-  .wind-line:nth-child(4){animation-duration:37s;animation-direction:reverse;}
-  .wind-line:nth-child(5){animation-duration:45s;}
-  .wind-line:nth-child(6){animation-duration:31s;animation-direction:reverse;}
-
-  @media (prefers-reduced-motion: reduce){
-    .wind-line{animation:none;}
-    html{scroll-behavior:auto;}
-  }
-
-  .hero-inner{position:relative;z-index:1;}
-
-  .eyebrow{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-    letter-spacing:0.16em;
-    color:var(--teal);
-    margin-bottom:22px;
-  }
-
-  .eyebrow::before{content:"◈ ";}
-
-  h1{
-    font-family:'Space Grotesk', sans-serif;
-    font-weight:700;
-    font-size:clamp(40px, 7vw, 68px);
-    letter-spacing:-0.01em;
-    line-height:1.02;
-    margin-bottom:14px;
-  }
-
-  .role{
-    font-family:'Space Grotesk', sans-serif;
-    font-weight:500;
-    font-size:clamp(17px, 2.4vw, 21px);
-    color:var(--text-muted);
-    margin-bottom:26px;
-    max-width:600px;
-  }
-
-  .pitch{
-    font-size:16px;
-    color:var(--text-muted);
-    max-width:560px;
-    margin-bottom:44px;
-  }
-
-  .hero-links{
-    display:flex;
-    gap:14px;
-    flex-wrap:wrap;
-    margin-bottom:56px;
-  }
-
-  .btn{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:13px;
-    letter-spacing:0.03em;
-    padding:12px 22px;
-    border-radius:var(--radius);
-    text-decoration:none;
-    transition:all 0.15s ease;
-    display:inline-block;
-  }
-
-  .btn-primary{
-    background:var(--teal);
-    color:var(--bg);
-    font-weight:600;
-  }
-  .btn-primary:hover{background:#5FDCD0;}
-
-  .btn-ghost{
-    border:1px solid var(--line-strong);
-    color:var(--text);
-  }
-  .btn-ghost:hover{border-color:var(--teal);color:var(--teal);}
-
-  /* ---------- READOUT BAR (signature element) ---------- */
-
-  .readout{
-    display:grid;
-    grid-template-columns:repeat(4, 1fr);
-    border-top:1px solid var(--line);
-    border-bottom:1px solid var(--line);
-  }
-
-  .readout-cell{
-    padding:18px 20px 18px 0;
-    border-right:1px solid var(--line);
-  }
-  .readout-cell:last-child{border-right:none;padding-right:0;}
-
-  .readout-label{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:10px;
-    letter-spacing:0.1em;
-    color:var(--text-dim);
-    text-transform:uppercase;
-    margin-bottom:8px;
-  }
-
-  .readout-value{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:clamp(15px, 2.2vw, 19px);
-    font-weight:500;
-    color:var(--amber);
-  }
-
-  .readout-value .unit{
-    font-size:11px;
-    color:var(--text-dim);
-    margin-left:3px;
-  }
-
-  @media (max-width:640px){
-    .readout{grid-template-columns:repeat(2, 1fr);}
-    .readout-cell{padding:16px 14px 16px 0;}
-    .readout-cell:nth-child(2n){border-right:none;}
-    .readout-cell:nth-child(1),.readout-cell:nth-child(2){border-bottom:1px solid var(--line);padding-bottom:16px;}
-  }
-
-  /* ---------- SECTIONS ---------- */
-
-  section{
-    padding:90px 0;
-    border-top:1px solid var(--line);
-    position:relative;
-    z-index:1;
-  }
-
-  .section-head{
-    display:flex;
-    align-items:baseline;
-    gap:16px;
-    margin-bottom:44px;
-  }
-
-  .section-num{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-    color:var(--text-dim);
-  }
-
-  .section-title{
-    font-family:'Space Grotesk', sans-serif;
-    font-weight:600;
-    font-size:26px;
-  }
-
-  .about-text{
-    font-size:17px;
-    color:var(--text-muted);
-    max-width:640px;
-    margin-bottom:20px;
-  }
-
-  .about-text strong{color:var(--text);font-weight:500;}
-
-  /* ---------- EXPERIENCE TIMELINE ---------- */
-
-  .timeline{
-    position:relative;
-  }
-
-  .timeline::before{
-    content:"";
-    position:absolute;
-    left:0;
-    top:8px;
-    bottom:8px;
-    width:1px;
-    background:var(--line-strong);
-  }
-
-  .job{
-    position:relative;
-    padding-left:32px;
-    margin-bottom:52px;
-  }
-  .job:last-child{margin-bottom:0;}
-
-  .job::before{
-    content:"";
-    position:absolute;
-    left:-4px;
-    top:6px;
-    width:9px;
-    height:9px;
-    border-radius:50%;
-    background:var(--bg);
-    border:2px solid var(--teal);
-  }
-
-  .job-period{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-    color:var(--text-dim);
-    margin-bottom:6px;
-  }
-
-  .job-title{
-    font-family:'Space Grotesk', sans-serif;
-    font-size:19px;
-    font-weight:600;
-    margin-bottom:2px;
-  }
-
-  .job-org{
-    font-size:14px;
-    color:var(--teal);
-    margin-bottom:14px;
-  }
-
-  .job-bullets{
-    list-style:none;
-  }
-
-  .job-bullets li{
-    position:relative;
-    padding-left:18px;
-    color:var(--text-muted);
-    font-size:15px;
-    margin-bottom:8px;
-  }
-
-  .job-bullets li::before{
-    content:"—";
-    position:absolute;
-    left:0;
-    color:var(--text-dim);
-  }
-
-  .placeholder{
-    color:var(--amber);
-    opacity:0.85;
-  }
-
-  /* ---------- SKILLS ---------- */
-
-  .skills-grid{
-    display:grid;
-    grid-template-columns:repeat(2, 1fr);
-    gap:36px 48px;
-  }
-
-  @media (max-width:640px){
-    .skills-grid{grid-template-columns:1fr;}
-  }
-
-  .skill-group-title{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11px;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    color:var(--text-dim);
-    margin-bottom:14px;
-    padding-bottom:10px;
-    border-bottom:1px solid var(--line);
-  }
-
-  .skill-pills{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-  }
-
-  .pill{
-    font-size:13.5px;
-    padding:6px 13px;
-    background:var(--bg-panel);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    color:var(--text);
-  }
-
-  /* ---------- CONTACT ---------- */
-
-  .contact-row{
-    display:flex;
-    flex-wrap:wrap;
-    gap:16px;
-    margin-top:8px;
-  }
-
-  footer{
-    padding:40px 0 60px;
-    text-align:left;
-  }
-
-  .footer-note{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11px;
-    color:var(--text-dim);
-  }
-
+  .project-card:hover{ transform:translateY(-6px); }
+  .skill-pill:hover{ border-color:#2FAE85; color:#2FAE85; }
+  input::placeholder, textarea::placeholder{ color:#5C6870; }
 </style>
 </head>
-<body>
 
-<div class="wind-bg" aria-hidden="true">
-  <svg viewBox="0 0 1000 700" preserveAspectRatio="none">
-    <path class="wind-line teal" d="M -100 150 Q 250 100 500 160 T 1100 140"/>
-    <path class="wind-line amber" d="M -100 260 Q 300 320 550 250 T 1100 280"/>
-    <path class="wind-line teal" d="M -100 360 Q 280 300 520 370 T 1100 340"/>
-    <path class="wind-line amber" d="M -100 460 Q 320 520 560 440 T 1100 470"/>
-    <path class="wind-line teal" d="M -100 560 Q 260 500 510 570 T 1100 540"/>
-    <path class="wind-line amber" d="M -100 60 Q 300 20 540 70 T 1100 40"/>
-  </svg>
-</div>
+<body class="font-body text-mist-100 antialiased overflow-x-hidden">
 
-<header class="hero">
-  <div class="wrap hero-inner">
-    <div class="eyebrow" id="js-eyebrow"></div>
-    <h1 id="js-name"></h1>
-    <p class="role" id="js-role"></p>
-    <p class="pitch" id="js-pitch"></p>
-    <div class="hero-links" id="js-hero-links"></div>
+<!-- ================= NAV ================= -->
+<nav class="fixed top-0 inset-x-0 z-50">
+  <div class="max-w-6xl mx-auto px-6 mt-4">
+    <div class="glass rounded-2xl px-5 py-3 flex items-center justify-between">
+      <a href="#top" class="font-display font-bold tracking-tight text-lg">AK<span class="text-emerald">.</span></a>
+      <div class="hidden md:flex items-center gap-8 font-mono text-xs tracking-wide uppercase text-mist-300">
+        <a href="#about" class="hover:text-emerald transition">About</a>
+        <a href="#experience" class="hover:text-emerald transition">Experience</a>
+        <a href="#projects" class="hover:text-emerald transition">Projects</a>
+        <a href="#testimonials" class="hover:text-emerald transition">Endorsements</a>
+        <a href="#contact" class="hover:text-emerald transition">Contact</a>
+      </div>
+      <a href="#contact" class="hidden md:inline-block bg-emerald text-ink-950 text-xs font-mono font-semibold px-4 py-2 rounded-lg hover:bg-emerald/90 transition">Get in Touch</a>
+      <button id="menu-btn" class="md:hidden text-mist-100" aria-label="Toggle menu" aria-expanded="false">
+        <svg id="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <svg id="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden"><path d="M6 6l12 12M6 18L18 6"/></svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden glass rounded-2xl mt-2 px-5 py-4 flex flex-col gap-4 font-mono text-sm uppercase text-mist-300">
+      <a href="#about" class="hover:text-emerald transition">About</a>
+      <a href="#experience" class="hover:text-emerald transition">Experience</a>
+      <a href="#projects" class="hover:text-emerald transition">Projects</a>
+      <a href="#testimonials" class="hover:text-emerald transition">Endorsements</a>
+      <a href="#contact" class="hover:text-emerald transition">Contact</a>
+    </div>
   </div>
-  <div class="wrap">
-    <div class="readout" id="js-readout"></div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header id="top" class="relative min-h-screen flex items-center pt-32 pb-20 px-6">
+  <div class="absolute inset-0 grain opacity-40"></div>
+  <div class="absolute -top-40 -right-40 w-[520px] h-[520px] bg-emerald/10 rounded-full blur-3xl"></div>
+  <div class="absolute bottom-0 left-0 w-[420px] h-[420px] bg-bronze/10 rounded-full blur-3xl"></div>
+
+  <div class="max-w-6xl mx-auto relative grid md:grid-cols-[1.2fr_0.8fr] gap-12 items-center w-full">
+    <div>
+      <div class="flex items-center gap-2 font-mono text-xs tracking-widest text-emerald mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald animate-pulse"></span>
+        JHIMPIR WIND CORRIDOR · SINDH, PAKISTAN
+      </div>
+      <h1 class="font-display font-extrabold text-5xl sm:text-6xl lg:text-7xl leading-[1.02] tracking-tight mb-6">
+        Aamir Khan
+      </h1>
+      <p class="font-display font-medium text-xl sm:text-2xl text-mist-300 mb-6 max-w-xl">
+        Wind Energy Site Lead — <span class="text-bronze">SCADA &amp; Performance Analytics</span>
+      </p>
+      <p class="text-mist-300 text-base max-w-lg mb-10 leading-relaxed">
+        I run day-to-day operations for a 50 MW wind plant and build the SCADA-based analytics that explain why it underperforms — bridging hands-on field engineering with data-driven performance work.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#projects" class="bg-emerald text-ink-950 font-mono text-sm font-semibold px-6 py-3 rounded-xl hover:bg-emerald/90 transition">View Work</a>
+        <a href="#contact" class="glass font-mono text-sm px-6 py-3 rounded-xl hover:border-emerald hover:text-emerald transition">Get in Touch</a>
+      </div>
+    </div>
+
+    <!-- Abstract avatar / graphic -->
+    <div class="relative mx-auto md:mx-0">
+      <div class="relative w-64 h-64 sm:w-72 sm:h-72 mx-auto">
+        <div class="absolute inset-0 rounded-full bg-gradient-to-br from-emerald/30 via-transparent to-bronze/30 blur-2xl"></div>
+        <div class="relative glass rounded-full w-full h-full flex items-center justify-center overflow-hidden">
+          <svg viewBox="0 0 200 200" class="w-40 h-40 opacity-90">
+            <g stroke="#2FAE85" stroke-width="1.6" fill="none">
+              <circle cx="100" cy="100" r="90" opacity="0.15"/>
+              <circle cx="100" cy="100" r="65" opacity="0.25"/>
+            </g>
+            <g id="hero-blades" style="transform-origin:100px 100px; animation:spin 10s linear infinite;">
+              <ellipse cx="100" cy="55" rx="7" ry="45" fill="none" stroke="#2FAE85" stroke-width="1.8"/>
+              <ellipse cx="139" cy="122" rx="7" ry="45" fill="none" stroke="#2FAE85" stroke-width="1.8" transform="rotate(120 139 122)"/>
+              <ellipse cx="61" cy="122" rx="7" ry="45" fill="none" stroke="#2FAE85" stroke-width="1.8" transform="rotate(240 61 122)"/>
+            </g>
+            <circle cx="100" cy="100" r="5" fill="#C99B5B"/>
+          </svg>
+          <span class="absolute bottom-6 font-display font-bold text-3xl tracking-tight text-mist-100">AK</span>
+        </div>
+      </div>
+    </div>
   </div>
 </header>
 
-<main class="wrap">
-
-  <section id="about">
-    <div class="section-head">
-      <span class="section-num">01</span>
-      <span class="section-title">About</span>
+<!-- readout / stats strip -->
+<div class="border-y border-white/8 bg-ink-900">
+  <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 divide-x divide-white/8">
+    <div class="px-6 py-6">
+      <div class="font-mono text-[10px] tracking-widest text-mist-500 uppercase mb-1">Plant capacity</div>
+      <div class="font-mono text-lg text-mist-100">50<span class="text-bronze text-xs ml-1">MW</span></div>
     </div>
-    <div id="js-about"></div>
-  </section>
-
-  <section id="experience">
-    <div class="section-head">
-      <span class="section-num">02</span>
-      <span class="section-title">Experience</span>
+    <div class="px-6 py-6">
+      <div class="font-mono text-[10px] tracking-widest text-mist-500 uppercase mb-1">Turbines</div>
+      <div class="font-mono text-lg text-mist-100">25<span class="text-bronze text-xs ml-1">units</span></div>
     </div>
-    <div class="timeline" id="js-experience"></div>
-  </section>
-
-  <section id="skills">
-    <div class="section-head">
-      <span class="section-num">03</span>
-      <span class="section-title">Skills & Tools</span>
+    <div class="px-6 py-6 border-t md:border-t-0 border-white/8">
+      <div class="font-mono text-[10px] tracking-widest text-mist-500 uppercase mb-1">Platform</div>
+      <div class="font-mono text-lg text-mist-100">G114<span class="text-bronze text-xs ml-1">2.1MW</span></div>
     </div>
-    <div class="skills-grid" id="js-skills"></div>
-  </section>
-
-  <section id="contact">
-    <div class="section-head">
-      <span class="section-num">04</span>
-      <span class="section-title">Contact</span>
+    <div class="px-6 py-6 border-t md:border-t-0 border-white/8">
+      <div class="font-mono text-[10px] tracking-widest text-mist-500 uppercase mb-1">Contract</div>
+      <div class="font-mono text-lg text-mist-100">SGRE<span class="text-bronze text-xs ml-1">service</span></div>
     </div>
-    <p class="about-text" id="js-contact-line"></p>
-    <div class="contact-row" id="js-contact-links"></div>
-  </section>
+  </div>
+</div>
 
-</main>
+<!-- ================= ABOUT ================= -->
+<section id="about" class="max-w-6xl mx-auto px-6 py-28">
+  <div class="grid md:grid-cols-[0.4fr_0.6fr] gap-12">
+    <div class="reveal">
+      <span class="font-mono text-xs text-emerald tracking-widest">01 / ABOUT</span>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl mt-3 leading-tight">
+        Field engineering, read through data.
+      </h2>
+    </div>
+    <div class="reveal space-y-5 text-mist-300 leading-relaxed">
+      <p>I lead site operations at <span class="text-mist-100 font-medium">Liberty Wind Farm</span>, a 50 MW plant of 25 Siemens Gamesa G114 (2.1 MW) turbines operating under an SGRE service contract, in the Jhimpir Wind Corridor of Sindh, Pakistan.</p>
+      <p>My background is in electronic engineering, with a career built from the ground up — EPC and commissioning support, into Service &amp; Commissioning Engineering, and now Site Lead — across both Siemens Gamesa and Goldwind turbine platforms.</p>
+      <p>Alongside plant operations, I'm developing a SCADA-based analytics practice: quantifying grid-induced curtailment losses using high-resolution SCADA data, aimed at both a peer-reviewed publication and a move toward Performance Engineer / Asset Analytics roles.</p>
 
-<footer class="wrap">
-  <div class="footer-note">Built &amp; maintained by Aamir Khan · Jhimpir Wind Corridor, Sindh, Pakistan</div>
-</footer>
+      <div class="grid grid-cols-3 gap-4 pt-6">
+        <div class="glass rounded-xl p-4 text-center">
+          <div class="font-display font-bold text-2xl text-emerald">3</div>
+          <div class="font-mono text-[10px] text-mist-500 uppercase tracking-wide mt-1">Career stages</div>
+        </div>
+        <div class="glass rounded-xl p-4 text-center">
+          <div class="font-display font-bold text-2xl text-emerald">2</div>
+          <div class="font-mono text-[10px] text-mist-500 uppercase tracking-wide mt-1">Turbine platforms</div>
+        </div>
+        <div class="glass rounded-xl p-4 text-center">
+          <div class="font-display font-bold text-2xl text-emerald">1</div>
+          <div class="font-mono text-[10px] text-mist-500 uppercase tracking-wide mt-1">Paper in progress</div>
+        </div>
+      </div>
+
+      <div class="pt-6">
+        <div class="font-mono text-[11px] text-mist-500 uppercase tracking-widest mb-3">Working philosophy</div>
+        <ul class="space-y-2 text-sm">
+          <li class="flex gap-3"><span class="text-bronze">—</span> Ground every decision in real plant data, not assumptions.</li>
+          <li class="flex gap-3"><span class="text-bronze">—</span> Field experience and analytics are strongest combined, not siloed.</li>
+          <li class="flex gap-3"><span class="text-bronze">—</span> Clear, defensible numbers over polished but vague claims.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE & SKILLS ================= -->
+<section id="experience" class="max-w-6xl mx-auto px-6 py-28 border-t border-white/8">
+  <div class="reveal mb-16">
+    <span class="font-mono text-xs text-emerald tracking-widest">02 / EXPERIENCE &amp; SKILLS</span>
+    <h2 class="font-display font-bold text-3xl sm:text-4xl mt-3">Where I've worked, what I work with.</h2>
+  </div>
+
+  <div id="experience-list" class="space-y-6 mb-20"></div>
+
+  <div id="skills-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" class="max-w-6xl mx-auto px-6 py-28 border-t border-white/8">
+  <div class="reveal mb-16">
+    <span class="font-mono text-xs text-emerald tracking-widest">03 / FEATURED PROJECTS</span>
+    <h2 class="font-display font-bold text-3xl sm:text-4xl mt-3">Selected work.</h2>
+  </div>
+  <div id="projects-grid" class="grid md:grid-cols-3 gap-6"></div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section id="testimonials" class="max-w-6xl mx-auto px-6 py-28 border-t border-white/8">
+  <div class="reveal mb-16">
+    <span class="font-mono text-xs text-emerald tracking-widest">04 / ENDORSEMENTS</span>
+    <h2 class="font-display font-bold text-3xl sm:text-4xl mt-3">What colleagues say.</h2>
+  </div>
+
+  <div class="relative reveal">
+    <div id="testimonial-track" class="overflow-hidden">
+      <div id="testimonial-slide" class="glass rounded-2xl p-8 sm:p-10 min-h-[180px] flex flex-col justify-between transition-opacity duration-300">
+        <p class="text-lg sm:text-xl font-display font-medium text-mist-100 leading-relaxed" id="testimonial-quote"></p>
+        <div class="mt-6 font-mono text-sm text-mist-500" id="testimonial-author"></div>
+      </div>
+    </div>
+    <div class="flex items-center gap-3 mt-6">
+      <button id="testi-prev" class="glass w-10 h-10 rounded-full flex items-center justify-center hover:border-emerald hover:text-emerald transition" aria-label="Previous">←</button>
+      <button id="testi-next" class="glass w-10 h-10 rounded-full flex items-center justify-center hover:border-emerald hover:text-emerald transition" aria-label="Next">→</button>
+      <div id="testi-dots" class="flex gap-2 ml-2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT / FOOTER ================= -->
+<section id="contact" class="max-w-6xl mx-auto px-6 py-28 border-t border-white/8">
+  <div class="grid md:grid-cols-2 gap-12">
+    <div class="reveal">
+      <span class="font-mono text-xs text-emerald tracking-widest">05 / CONTACT</span>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl mt-3 mb-6">Let's talk.</h2>
+      <p class="text-mist-300 leading-relaxed mb-8 max-w-md">Open to Performance Engineer and Asset Analytics roles within SGRE and the wider GCC wind market. Reach out directly or use the form.</p>
+      <div id="contact-links" class="flex flex-col gap-3 font-mono text-sm mb-8"></div>
+      <div class="flex gap-4" id="social-links"></div>
+    </div>
+
+    <form id="contact-form" class="reveal glass rounded-2xl p-6 sm:p-8 space-y-5">
+      <div>
+        <label class="font-mono text-xs text-mist-500 uppercase tracking-wide">Name</label>
+        <input required name="name" type="text" placeholder="Your name" class="w-full mt-2 bg-ink-800 border border-white/10 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-emerald transition">
+      </div>
+      <div>
+        <label class="font-mono text-xs text-mist-500 uppercase tracking-wide">Email</label>
+        <input required name="email" type="email" placeholder="you@company.com" class="w-full mt-2 bg-ink-800 border border-white/10 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-emerald transition">
+      </div>
+      <div>
+        <label class="font-mono text-xs text-mist-500 uppercase tracking-wide">Message</label>
+        <textarea required name="message" rows="4" placeholder="What would you like to discuss?" class="w-full mt-2 bg-ink-800 border border-white/10 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-emerald transition"></textarea>
+      </div>
+      <button type="submit" class="w-full bg-emerald text-ink-950 font-mono text-sm font-semibold py-3 rounded-lg hover:bg-emerald/90 transition">Send Message</button>
+      <p class="text-[11px] text-mist-500">Opens your email client with this message pre-filled — this page has no backend.</p>
+    </form>
+  </div>
+
+  <div class="border-t border-white/8 mt-20 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+    <span class="font-mono text-xs text-mist-500">© <span id="year"></span> Aamir Khan. Jhimpir Wind Corridor, Sindh, Pakistan.</span>
+    <span class="font-mono text-xs text-mist-500">Built &amp; maintained by Aamir Khan</span>
+  </div>
+</section>
+
+<style>@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}</style>
 
 <script>
 /* =====================================================================
@@ -467,128 +301,187 @@
 
 const DATA = {
 
-  eyebrow: "JHIMPIR WIND CORRIDOR · SINDH, PAKISTAN",
-  name: "AAMIR KHAN",
-  role: "Wind Energy Site Lead — SCADA & Performance Analytics",
-  pitch: "I run day-to-day operations for a 50 MW wind plant and build the SCADA-based analytics that explain why it underperforms — bridging hands-on field engineering with data-driven performance work.",
-
-  heroLinks: [
-    // { label: "Download CV", href: "#", primary: true },
-    { label: "Email me", href: "mailto:REPLACE_WITH_EMAIL@example.com", primary: true },
-    { label: "LinkedIn", href: "https://linkedin.com/in/REPLACE_WITH_HANDLE", primary: false }
-  ],
-
-  readout: [
-    { label: "Plant capacity", value: "50", unit: "MW" },
-    { label: "Turbines", value: "25", unit: "units" },
-    { label: "Platform", value: "G114", unit: "2.1 MW" },
-    { label: "Contract", value: "SGRE", unit: "service" }
-  ],
-
-  about: [
-    "I lead site operations at <strong>Liberty Wind Farm</strong>, a 50 MW plant of 25 Siemens Gamesa G114 (2.1 MW) turbines operating under an SGRE service contract, in the Jhimpir Wind Corridor of Sindh, Pakistan.",
-    "My background is in electronic engineering, with a career built from the ground up — EPC and commissioning support, into Service &amp; Commissioning Engineering, and now Site Lead — across both Siemens Gamesa and Goldwind turbine platforms.",
-    "Alongside plant operations, I'm developing a SCADA-based analytics practice: quantifying grid-induced curtailment losses using high-resolution SCADA data, aimed at both a peer-reviewed publication and a move toward Performance Engineer / Asset Analytics roles."
-  ],
+  heroLinks: {
+    email: "REPLACE_WITH_EMAIL@example.com",
+    linkedin: "https://linkedin.com/in/REPLACE_WITH_HANDLE",
+    github: "https://github.com/REPLACE_WITH_HANDLE"
+  },
 
   experience: [
     {
-      period: "<span class='placeholder'>[Add start date]</span> — Present",
+      period: "[Add start date] — Present",
       title: "Site Lead",
       org: "Liberty Wind Farm — SGRE Service Contract, Jhimpir, Sindh",
       bullets: [
-        "Manage day-to-day O&amp;M for a 50 MW wind plant — 25 × Siemens Gamesa G114 (2.1 MW) turbines",
-        "<span class='placeholder'>[Add bullet — team size / scope of responsibility]</span>",
-        "<span class='placeholder'>[Add bullet — a specific achievement or metric, e.g. availability, safety record]</span>"
+        "Manage day-to-day O&M for a 50 MW wind plant — 25 × Siemens Gamesa G114 (2.1 MW) turbines",
+        "[Add bullet — team size / scope of responsibility]",
+        "[Add bullet — a specific achievement or metric, e.g. availability, safety record]"
       ]
     },
     {
-      period: "<span class='placeholder'>[Add dates]</span>",
+      period: "[Add dates]",
       title: "Service / Commissioning Engineer",
-      org: "<span class='placeholder'>[Add company name]</span>",
+      org: "[Add company name]",
       bullets: [
-        "<span class='placeholder'>[Add bullet — commissioning scope: G114 and/or Goldwind platform]</span>",
-        "<span class='placeholder'>[Add bullet — field responsibilities]</span>"
+        "[Add bullet — commissioning scope: G114 and/or Goldwind platform]",
+        "[Add bullet — field responsibilities]"
       ]
     },
     {
-      period: "<span class='placeholder'>[Add dates]</span>",
+      period: "[Add dates]",
       title: "EPC / Commissioning Support",
-      org: "<span class='placeholder'>[Add company name]</span>",
+      org: "[Add company name]",
       bullets: [
-        "<span class='placeholder'>[Add bullet — early-career scope]</span>"
+        "[Add bullet — early-career scope]"
       ]
     }
   ],
 
   skills: [
+    { group: "Turbine Platforms", items: ["Siemens Gamesa G114 (2.1 MW)", "Goldwind"] },
+    { group: "SCADA & Analytics", items: ["SCADA / DAS monitoring", "Python (Jupyter)", "Power BI", "Excel"] },
+    { group: "Enterprise Systems", items: ["SAP S/4HANA", "SAP SRP", "Enablon (HSE reporting)"] },
+    { group: "Certifications", items: ["Google Data Analytics", "Python 3", "Power BI (in progress)"] }
+  ],
+
+  projects: [
     {
-      group: "Turbine Platforms",
-      items: ["Siemens Gamesa G114 (2.1 MW)", "Goldwind"]
+      title: "Grid-Induced Curtailment Quantification",
+      description: "A SCADA-based research study quantifying how grid transmission constraints — not just low demand — force curtailment at a utility-scale wind plant in the Jhimpir corridor. In progress, targeting peer-reviewed publication in Energies (MDPI).",
+      tags: ["Python", "SCADA", "Jupyter", "Data Analysis"],
+      link: "#"
     },
     {
-      group: "SCADA & Analytics",
-      items: ["SCADA / DAS monitoring", "Python (Jupyter)", "Power BI", "Excel"]
+      title: "[Add project title]",
+      description: "[Add a 2-3 sentence description of another SCADA dashboard, performance report, or analysis you've built.]",
+      tags: ["[Tag]", "[Tag]"],
+      link: "#"
     },
     {
-      group: "Enterprise Systems",
-      items: ["SAP S/4HANA", "SAP SRP", "Enablon (HSE reporting)"]
-    },
-    {
-      group: "Certifications",
-      items: ["Google Data Analytics", "Python 3", "Power BI (in progress)"]
+      title: "[Add project title]",
+      description: "[Add description]",
+      tags: ["[Tag]", "[Tag]"],
+      link: "#"
     }
   ],
 
-  contactLine: "Open to Performance Engineer and Asset Analytics roles within SGRE and the wider GCC wind market.",
-  contactLinks: [
-    { label: "REPLACE_WITH_EMAIL@example.com", href: "mailto:REPLACE_WITH_EMAIL@example.com" },
-    { label: "LinkedIn", href: "https://linkedin.com/in/REPLACE_WITH_HANDLE" }
-  ]
+  testimonials: [
+    { quote: "[Add a quote from a manager, colleague, or client about working with you.]", author: "[Name, Role, Company]" },
+    { quote: "[Add another quote here.]", author: "[Name, Role, Company]" }
+  ],
+
+  contactLine: "Open to Performance Engineer and Asset Analytics roles within SGRE and the wider GCC wind market."
 };
 
 /* ===================== RENDER (no need to edit below) ===================== */
 
-document.getElementById('js-eyebrow').textContent = DATA.eyebrow;
-document.getElementById('js-name').textContent = DATA.name;
-document.getElementById('js-role').textContent = DATA.role;
-document.getElementById('js-pitch').textContent = DATA.pitch;
+// Experience
+document.getElementById('experience-list').innerHTML = DATA.experience.map(job => `
+  <div class="glass rounded-2xl p-6 sm:p-8 reveal hover:border-emerald/40 transition">
+    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+      <h3 class="font-display font-bold text-lg">${job.title}</h3>
+      <span class="font-mono text-xs text-mist-500">${job.period}</span>
+    </div>
+    <div class="text-emerald text-sm mb-4">${job.org}</div>
+    <ul class="space-y-2">
+      ${job.bullets.map(b => `<li class="flex gap-3 text-sm text-mist-300"><span class="text-bronze">—</span>${b}</li>`).join('')}
+    </ul>
+  </div>
+`).join('');
 
-document.getElementById('js-hero-links').innerHTML = DATA.heroLinks.map(l =>
-  `<a class="btn ${l.primary ? 'btn-primary' : 'btn-ghost'}" href="${l.href}">${l.label}</a>`
-).join('');
+// Skills
+document.getElementById('skills-grid').innerHTML = DATA.skills.map(g => `
+  <div class="glass rounded-2xl p-6 reveal">
+    <div class="font-mono text-[11px] text-mist-500 uppercase tracking-widest mb-4">${g.group}</div>
+    <div class="flex flex-wrap gap-2">
+      ${g.items.map(i => `<span class="skill-pill text-xs border border-white/10 rounded-lg px-3 py-1.5 transition">${i}</span>`).join('')}
+    </div>
+  </div>
+`).join('');
 
-document.getElementById('js-readout').innerHTML = DATA.readout.map(r =>
-  `<div class="readout-cell">
-     <div class="readout-label">${r.label}</div>
-     <div class="readout-value">${r.value}<span class="unit">${r.unit}</span></div>
-   </div>`
-).join('');
+// Projects
+document.getElementById('projects-grid').innerHTML = DATA.projects.map(p => `
+  <a href="${p.link}" class="project-card glass rounded-2xl p-6 reveal transition duration-300 flex flex-col">
+    <h3 class="font-display font-bold text-lg mb-3">${p.title}</h3>
+    <p class="text-sm text-mist-300 leading-relaxed mb-5 flex-1">${p.description}</p>
+    <div class="flex flex-wrap gap-2">
+      ${p.tags.map(t => `<span class="font-mono text-[10px] uppercase tracking-wide bg-emerald-soft text-emerald rounded-md px-2.5 py-1">${t}</span>`).join('')}
+    </div>
+  </a>
+`).join('');
 
-document.getElementById('js-about').innerHTML = DATA.about.map(p =>
-  `<p class="about-text">${p}</p>`
-).join('');
+// Contact links
+document.getElementById('contact-links').innerHTML = `
+  <a href="mailto:${DATA.heroLinks.email}" class="hover:text-emerald transition">✉ ${DATA.heroLinks.email}</a>
+  <a href="${DATA.heroLinks.linkedin}" class="hover:text-emerald transition">↗ LinkedIn</a>
+`;
+document.getElementById('social-links').innerHTML = `
+  <a href="${DATA.heroLinks.github}" class="glass w-10 h-10 rounded-full flex items-center justify-center hover:border-emerald hover:text-emerald transition" aria-label="GitHub">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.7 5.4-5.27 5.69.42.36.78 1.08.78 2.18 0 1.57-.01 2.84-.01 3.23 0 .3.2.66.79.55A11.5 11.5 0 0 0 23.5 12c0-6.35-5.15-11.5-11.5-11.5Z"/></svg>
+  </a>
+`;
 
-document.getElementById('js-experience').innerHTML = DATA.experience.map(job =>
-  `<div class="job">
-     <div class="job-period">${job.period}</div>
-     <div class="job-title">${job.title}</div>
-     <div class="job-org">${job.org}</div>
-     <ul class="job-bullets">${job.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-   </div>`
-).join('');
+// Testimonials slider
+let testiIndex = 0;
+function renderTestimonial(){
+  const t = DATA.testimonials[testiIndex];
+  document.getElementById('testimonial-quote').textContent = `“${t.quote}”`;
+  document.getElementById('testimonial-author').textContent = t.author;
+  document.getElementById('testi-dots').innerHTML = DATA.testimonials.map((_, i) =>
+    `<span class="w-1.5 h-1.5 rounded-full ${i === testiIndex ? 'bg-emerald' : 'bg-white/20'}"></span>`
+  ).join('');
+}
+document.getElementById('testi-prev').addEventListener('click', () => {
+  testiIndex = (testiIndex - 1 + DATA.testimonials.length) % DATA.testimonials.length;
+  renderTestimonial();
+});
+document.getElementById('testi-next').addEventListener('click', () => {
+  testiIndex = (testiIndex + 1) % DATA.testimonials.length;
+  renderTestimonial();
+});
+renderTestimonial();
 
-document.getElementById('js-skills').innerHTML = DATA.skills.map(g =>
-  `<div class="skill-group">
-     <div class="skill-group-title">${g.group}</div>
-     <div class="skill-pills">${g.items.map(i => `<span class="pill">${i}</span>`).join('')}</div>
-   </div>`
-).join('');
+// Mobile menu
+const menuBtn = document.getElementById('menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+const iconOpen = document.getElementById('icon-open');
+const iconClose = document.getElementById('icon-close');
+menuBtn.addEventListener('click', () => {
+  const isOpen = !mobileMenu.classList.contains('hidden');
+  mobileMenu.classList.toggle('hidden');
+  iconOpen.classList.toggle('hidden', !isOpen);
+  iconClose.classList.toggle('hidden', isOpen);
+  menuBtn.setAttribute('aria-expanded', String(!isOpen));
+});
+document.querySelectorAll('#mobile-menu a').forEach(a => a.addEventListener('click', () => {
+  mobileMenu.classList.add('hidden');
+  iconOpen.classList.remove('hidden');
+  iconClose.classList.add('hidden');
+}));
 
-document.getElementById('js-contact-line').textContent = DATA.contactLine;
-document.getElementById('js-contact-links').innerHTML = DATA.contactLinks.map(l =>
-  `<a class="btn btn-ghost" href="${l.href}">${l.label}</a>`
-).join('');
+// Contact form -> mailto
+document.getElementById('contact-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const name = fd.get('name'), email = fd.get('email'), message = fd.get('message');
+  const subject = encodeURIComponent(`Portfolio contact from ${name}`);
+  const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+  window.location.href = `mailto:${DATA.heroLinks.email}?subject=${subject}&body=${body}`;
+});
+
+// Footer year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Scroll reveal
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting){
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 </script>
 
 </body>
