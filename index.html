@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aamir Khan — Wind Energy Site Lead & SCADA Analytics</title>
+<meta name="description" content="Aamir Khan — Wind Energy Site Lead at Liberty Wind Farm, Jhimpir Wind Corridor. SCADA analytics, performance engineering, wind turbine O&M.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#101A22;
+    --bg-panel:#172530;
+    --bg-panel-2:#1E2F3B;
+    --text:#E7EEF1;
+    --text-muted:#8FA3AD;
+    --text-dim:#5C707B;
+    --teal:#49C9BD;
+    --amber:#E4A94A;
+    --line:rgba(231,238,241,0.09);
+    --line-strong:rgba(231,238,241,0.16);
+    --radius:2px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  a{color:inherit;}
+
+  ::selection{background:var(--teal);color:var(--bg);}
+
+  :focus-visible{
+    outline:2px solid var(--teal);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- HERO ---------- */
+
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:120px 32px 80px;
+    overflow:hidden;
+  }
+
+  .wind-bg{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    opacity:0.5;
+    pointer-events:none;
+  }
+
+  .wind-bg svg{width:100%;height:100%;}
+
+  .wind-line{
+    fill:none;
+    stroke-width:1;
+    stroke-linecap:round;
+  }
+
+  .wind-line.teal{stroke:var(--teal);opacity:0.35;}
+  .wind-line.amber{stroke:var(--amber);opacity:0.22;}
+
+  @keyframes drift{
+    from{stroke-dashoffset:0;}
+    to{stroke-dashoffset:-1400;}
+  }
+
+  .wind-line{
+    stroke-dasharray:6 14;
+    animation:drift 34s linear infinite;
+  }
+  .wind-line:nth-child(2){animation-duration:41s;animation-direction:reverse;}
+  .wind-line:nth-child(3){animation-duration:28s;}
+  .wind-line:nth-child(4){animation-duration:37s;animation-direction:reverse;}
+  .wind-line:nth-child(5){animation-duration:45s;}
+  .wind-line:nth-child(6){animation-duration:31s;animation-direction:reverse;}
+
+  @media (prefers-reduced-motion: reduce){
+    .wind-line{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  .hero-inner{position:relative;z-index:1;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.16em;
+    color:var(--teal);
+    margin-bottom:22px;
+  }
+
+  .eyebrow::before{content:"◈ ";}
+
+  h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:clamp(40px, 7vw, 68px);
+    letter-spacing:-0.01em;
+    line-height:1.02;
+    margin-bottom:14px;
+  }
+
+  .role{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:500;
+    font-size:clamp(17px, 2.4vw, 21px);
+    color:var(--text-muted);
+    margin-bottom:26px;
+    max-width:600px;
+  }
+
+  .pitch{
+    font-size:16px;
+    color:var(--text-muted);
+    max-width:560px;
+    margin-bottom:44px;
+  }
+
+  .hero-links{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:56px;
+  }
+
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.03em;
+    padding:12px 22px;
+    border-radius:var(--radius);
+    text-decoration:none;
+    transition:all 0.15s ease;
+    display:inline-block;
+  }
+
+  .btn-primary{
+    background:var(--teal);
+    color:var(--bg);
+    font-weight:600;
+  }
+  .btn-primary:hover{background:#5FDCD0;}
+
+  .btn-ghost{
+    border:1px solid var(--line-strong);
+    color:var(--text);
+  }
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal);}
+
+  /* ---------- READOUT BAR (signature element) ---------- */
+
+  .readout{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+
+  .readout-cell{
+    padding:18px 20px 18px 0;
+    border-right:1px solid var(--line);
+  }
+  .readout-cell:last-child{border-right:none;padding-right:0;}
+
+  .readout-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.1em;
+    color:var(--text-dim);
+    text-transform:uppercase;
+    margin-bottom:8px;
+  }
+
+  .readout-value{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:clamp(15px, 2.2vw, 19px);
+    font-weight:500;
+    color:var(--amber);
+  }
+
+  .readout-value .unit{
+    font-size:11px;
+    color:var(--text-dim);
+    margin-left:3px;
+  }
+
+  @media (max-width:640px){
+    .readout{grid-template-columns:repeat(2, 1fr);}
+    .readout-cell{padding:16px 14px 16px 0;}
+    .readout-cell:nth-child(2n){border-right:none;}
+    .readout-cell:nth-child(1),.readout-cell:nth-child(2){border-bottom:1px solid var(--line);padding-bottom:16px;}
+  }
+
+  /* ---------- SECTIONS ---------- */
+
+  section{
+    padding:90px 0;
+    border-top:1px solid var(--line);
+    position:relative;
+    z-index:1;
+  }
+
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    margin-bottom:44px;
+  }
+
+  .section-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--text-dim);
+  }
+
+  .section-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:26px;
+  }
+
+  .about-text{
+    font-size:17px;
+    color:var(--text-muted);
+    max-width:640px;
+    margin-bottom:20px;
+  }
+
+  .about-text strong{color:var(--text);font-weight:500;}
+
+  /* ---------- EXPERIENCE TIMELINE ---------- */
+
+  .timeline{
+    position:relative;
+  }
+
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:8px;
+    bottom:8px;
+    width:1px;
+    background:var(--line-strong);
+  }
+
+  .job{
+    position:relative;
+    padding-left:32px;
+    margin-bottom:52px;
+  }
+  .job:last-child{margin-bottom:0;}
+
+  .job::before{
+    content:"";
+    position:absolute;
+    left:-4px;
+    top:6px;
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:var(--bg);
+    border:2px solid var(--teal);
+  }
+
+  .job-period{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--text-dim);
+    margin-bottom:6px;
+  }
+
+  .job-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:19px;
+    font-weight:600;
+    margin-bottom:2px;
+  }
+
+  .job-org{
+    font-size:14px;
+    color:var(--teal);
+    margin-bottom:14px;
+  }
+
+  .job-bullets{
+    list-style:none;
+  }
+
+  .job-bullets li{
+    position:relative;
+    padding-left:18px;
+    color:var(--text-muted);
+    font-size:15px;
+    margin-bottom:8px;
+  }
+
+  .job-bullets li::before{
+    content:"—";
+    position:absolute;
+    left:0;
+    color:var(--text-dim);
+  }
+
+  .placeholder{
+    color:var(--amber);
+    opacity:0.85;
+  }
+
+  /* ---------- SKILLS ---------- */
+
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:36px 48px;
+  }
+
+  @media (max-width:640px){
+    .skills-grid{grid-template-columns:1fr;}
+  }
+
+  .skill-group-title{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+    margin-bottom:14px;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--line);
+  }
+
+  .skill-pills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+
+  .pill{
+    font-size:13.5px;
+    padding:6px 13px;
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    color:var(--text);
+  }
+
+  /* ---------- CONTACT ---------- */
+
+  .contact-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+    margin-top:8px;
+  }
+
+  footer{
+    padding:40px 0 60px;
+    text-align:left;
+  }
+
+  .footer-note{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--text-dim);
+  }
+
+</style>
+</head>
+<body>
+
+<div class="wind-bg" aria-hidden="true">
+  <svg viewBox="0 0 1000 700" preserveAspectRatio="none">
+    <path class="wind-line teal" d="M -100 150 Q 250 100 500 160 T 1100 140"/>
+    <path class="wind-line amber" d="M -100 260 Q 300 320 550 250 T 1100 280"/>
+    <path class="wind-line teal" d="M -100 360 Q 280 300 520 370 T 1100 340"/>
+    <path class="wind-line amber" d="M -100 460 Q 320 520 560 440 T 1100 470"/>
+    <path class="wind-line teal" d="M -100 560 Q 260 500 510 570 T 1100 540"/>
+    <path class="wind-line amber" d="M -100 60 Q 300 20 540 70 T 1100 40"/>
+  </svg>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="eyebrow" id="js-eyebrow"></div>
+    <h1 id="js-name"></h1>
+    <p class="role" id="js-role"></p>
+    <p class="pitch" id="js-pitch"></p>
+    <div class="hero-links" id="js-hero-links"></div>
+  </div>
+  <div class="wrap">
+    <div class="readout" id="js-readout"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="about">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <span class="section-title">About</span>
+    </div>
+    <div id="js-about"></div>
+  </section>
+
+  <section id="experience">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <span class="section-title">Experience</span>
+    </div>
+    <div class="timeline" id="js-experience"></div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <span class="section-title">Skills & Tools</span>
+    </div>
+    <div class="skills-grid" id="js-skills"></div>
+  </section>
+
+  <section id="contact">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <span class="section-title">Contact</span>
+    </div>
+    <p class="about-text" id="js-contact-line"></p>
+    <div class="contact-row" id="js-contact-links"></div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div class="footer-note">Built &amp; maintained by Aamir Khan · Jhimpir Wind Corridor, Sindh, Pakistan</div>
+</footer>
+
+<script>
+/* =====================================================================
+   EDIT EVERYTHING BELOW THIS LINE. Do not touch the render code further
+   down unless you're changing layout. Adding a new job = add one object
+   to `experience`. Adding a skill = add one string to a group's `items`.
+   ===================================================================== */
+
+const DATA = {
+
+  eyebrow: "JHIMPIR WIND CORRIDOR · SINDH, PAKISTAN",
+  name: "AAMIR KHAN",
+  role: "Wind Energy Site Lead — SCADA & Performance Analytics",
+  pitch: "I run day-to-day operations for a 50 MW wind plant and build the SCADA-based analytics that explain why it underperforms — bridging hands-on field engineering with data-driven performance work.",
+
+  heroLinks: [
+    // { label: "Download CV", href: "#", primary: true },
+    { label: "Email me", href: "mailto:REPLACE_WITH_EMAIL@example.com", primary: true },
+    { label: "LinkedIn", href: "https://linkedin.com/in/REPLACE_WITH_HANDLE", primary: false }
+  ],
+
+  readout: [
+    { label: "Plant capacity", value: "50", unit: "MW" },
+    { label: "Turbines", value: "25", unit: "units" },
+    { label: "Platform", value: "G114", unit: "2.1 MW" },
+    { label: "Contract", value: "SGRE", unit: "service" }
+  ],
+
+  about: [
+    "I lead site operations at <strong>Liberty Wind Farm</strong>, a 50 MW plant of 25 Siemens Gamesa G114 (2.1 MW) turbines operating under an SGRE service contract, in the Jhimpir Wind Corridor of Sindh, Pakistan.",
+    "My background is in electronic engineering, with a career built from the ground up — EPC and commissioning support, into Service &amp; Commissioning Engineering, and now Site Lead — across both Siemens Gamesa and Goldwind turbine platforms.",
+    "Alongside plant operations, I'm developing a SCADA-based analytics practice: quantifying grid-induced curtailment losses using high-resolution SCADA data, aimed at both a peer-reviewed publication and a move toward Performance Engineer / Asset Analytics roles."
+  ],
+
+  experience: [
+    {
+      period: "<span class='placeholder'>[Add start date]</span> — Present",
+      title: "Site Lead",
+      org: "Liberty Wind Farm — SGRE Service Contract, Jhimpir, Sindh",
+      bullets: [
+        "Manage day-to-day O&amp;M for a 50 MW wind plant — 25 × Siemens Gamesa G114 (2.1 MW) turbines",
+        "<span class='placeholder'>[Add bullet — team size / scope of responsibility]</span>",
+        "<span class='placeholder'>[Add bullet — a specific achievement or metric, e.g. availability, safety record]</span>"
+      ]
+    },
+    {
+      period: "<span class='placeholder'>[Add dates]</span>",
+      title: "Service / Commissioning Engineer",
+      org: "<span class='placeholder'>[Add company name]</span>",
+      bullets: [
+        "<span class='placeholder'>[Add bullet — commissioning scope: G114 and/or Goldwind platform]</span>",
+        "<span class='placeholder'>[Add bullet — field responsibilities]</span>"
+      ]
+    },
+    {
+      period: "<span class='placeholder'>[Add dates]</span>",
+      title: "EPC / Commissioning Support",
+      org: "<span class='placeholder'>[Add company name]</span>",
+      bullets: [
+        "<span class='placeholder'>[Add bullet — early-career scope]</span>"
+      ]
+    }
+  ],
+
+  skills: [
+    {
+      group: "Turbine Platforms",
+      items: ["Siemens Gamesa G114 (2.1 MW)", "Goldwind"]
+    },
+    {
+      group: "SCADA & Analytics",
+      items: ["SCADA / DAS monitoring", "Python (Jupyter)", "Power BI", "Excel"]
+    },
+    {
+      group: "Enterprise Systems",
+      items: ["SAP S/4HANA", "SAP SRP", "Enablon (HSE reporting)"]
+    },
+    {
+      group: "Certifications",
+      items: ["Google Data Analytics", "Python 3", "Power BI (in progress)"]
+    }
+  ],
+
+  contactLine: "Open to Performance Engineer and Asset Analytics roles within SGRE and the wider GCC wind market.",
+  contactLinks: [
+    { label: "REPLACE_WITH_EMAIL@example.com", href: "mailto:REPLACE_WITH_EMAIL@example.com" },
+    { label: "LinkedIn", href: "https://linkedin.com/in/REPLACE_WITH_HANDLE" }
+  ]
+};
+
+/* ===================== RENDER (no need to edit below) ===================== */
+
+document.getElementById('js-eyebrow').textContent = DATA.eyebrow;
+document.getElementById('js-name').textContent = DATA.name;
+document.getElementById('js-role').textContent = DATA.role;
+document.getElementById('js-pitch').textContent = DATA.pitch;
+
+document.getElementById('js-hero-links').innerHTML = DATA.heroLinks.map(l =>
+  `<a class="btn ${l.primary ? 'btn-primary' : 'btn-ghost'}" href="${l.href}">${l.label}</a>`
+).join('');
+
+document.getElementById('js-readout').innerHTML = DATA.readout.map(r =>
+  `<div class="readout-cell">
+     <div class="readout-label">${r.label}</div>
+     <div class="readout-value">${r.value}<span class="unit">${r.unit}</span></div>
+   </div>`
+).join('');
+
+document.getElementById('js-about').innerHTML = DATA.about.map(p =>
+  `<p class="about-text">${p}</p>`
+).join('');
+
+document.getElementById('js-experience').innerHTML = DATA.experience.map(job =>
+  `<div class="job">
+     <div class="job-period">${job.period}</div>
+     <div class="job-title">${job.title}</div>
+     <div class="job-org">${job.org}</div>
+     <ul class="job-bullets">${job.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+   </div>`
+).join('');
+
+document.getElementById('js-skills').innerHTML = DATA.skills.map(g =>
+  `<div class="skill-group">
+     <div class="skill-group-title">${g.group}</div>
+     <div class="skill-pills">${g.items.map(i => `<span class="pill">${i}</span>`).join('')}</div>
+   </div>`
+).join('');
+
+document.getElementById('js-contact-line').textContent = DATA.contactLine;
+document.getElementById('js-contact-links').innerHTML = DATA.contactLinks.map(l =>
+  `<a class="btn btn-ghost" href="${l.href}">${l.label}</a>`
+).join('');
+</script>
+
+</body>
+</html>
